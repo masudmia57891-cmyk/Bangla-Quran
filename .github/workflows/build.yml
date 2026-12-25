@@ -8,6 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o project.zip -d work
+      - name: Add Quran font
+        run: |
+          cd work/app/src/main/assets
+          curl -fL -o AmiriQuran.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/amiriquran/AmiriQuran-Regular.ttf
+          sed -i "s#</head>#<style>@font-face{font-family:'Amiri Quran';src:url(AmiriQuran.ttf)}</style></head>#" index.html
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
